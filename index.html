@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A luxury black and gold 17th birthday surprise for Faizan.">
+  <title>Happy 17th Birthday, Faizan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday.css">
+</head>
+<body>
+
+  <!-- Background sparkles + effects canvases -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Progress dots -->
+  <nav class="stepper" id="stepper" aria-label="Progress">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </nav>
+
+  <main id="app">
+
+    <!-- ================= PAGE 1 : CALENDAR ================= -->
+    <section class="page active" id="page1">
+      <div class="page-inner">
+        <p class="eyebrow">A SPECIAL INVITATION</p>
+        <h1 class="title gold-text">Special Birthday Calendar <span class="emo">📅</span></h1>
+
+        <div class="calendar card">
+          <div class="cal-head">
+            <span class="cal-month gold-text">DECEMBER</span>
+            <span class="cal-year">2009</span>
+          </div>
+          <div class="cal-week">
+            <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <p class="save-date">SAVE THIS DATE FOREVER!</p>
+        <button class="btn" type="button" data-goto="2">LET'S CELEBRATE →</button>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2 : CANDLES ================= -->
+    <section class="page" id="page2">
+      <div class="page-inner">
+        <h1 class="title gold-text">FAIZAN, MAKE A WISH!</h1>
+        <p class="sub" id="wishSub">Close your eyes, take a deep breath and blow out all 17 candles ✨</p>
+
+        <div class="cake-wrap">
+          <div class="cake" id="cake1" role="img" aria-label="Birthday cake with 17 candles"></div>
+        </div>
+
+        <div class="btn-row" id="blowControls">
+          <button class="btn" type="button" id="micBtn">🎤 USE MY MIC</button>
+          <button class="btn btn-ghost" type="button" id="blowBtn">💨 BLOW OUT CANDLES</button>
+        </div>
+        <div class="meter" id="meter" hidden>
+          <span>🎤</span>
+          <div class="meter-track"><i id="meterFill"></i></div>
+        </div>
+        <p class="note" id="micNote">Tip: you can also tap any candle to blow it out.</p>
+
+        <div class="level-msg" id="levelMsg" hidden>
+          <h2 class="gold-text">WELCOME TO LEVEL 17! <span class="emo">🥳</span></h2>
+          <button class="btn" type="button" data-goto="3">NEXT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3 : FUNNY QUESTIONS ================= -->
+    <section class="page" id="page3">
+      <div class="page-inner">
+        <h1 class="title gold-text">Funny Questions <span class="emo">😂</span></h1>
+        <div class="quiz card" id="quiz">
+          <div class="progress"><div class="progress-bar" id="quizBar"></div></div>
+          <p class="q-count" id="qCount">QUESTION 1 / 3</p>
+          <h2 class="q-text" id="qText"></h2>
+          <div class="options" id="qOptions"></div>
+          <div class="reply" id="qReply" aria-live="polite"></div>
+          <button class="btn" type="button" id="qNext" disabled>NEXT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4 : BUBBLE SHOOTER ================= -->
+    <section class="page" id="page4">
+      <div class="page-inner game-inner">
+        <h1 class="title gold-text">Bubble Shooter <span class="emo">🎮</span></h1>
+        <div class="hud">
+          <div class="hud-box">SCORE <b id="score">0</b>/<i id="targetTxt">300</i></div>
+          <div class="hud-box" id="timeBox">TIME <b id="time">60</b>s</div>
+        </div>
+
+        <div class="game-frame" id="gameFrame">
+          <canvas id="game" width="360" height="520"></canvas>
+          <div class="overlay" id="gameOverlay">
+            <div class="ov-icon" id="ovIcon">🎯</div>
+            <h2 class="gold-text" id="ovTitle">READY, FAIZAN?</h2>
+            <p id="ovText">Aim and shoot to match 3 or more bubbles of the same colour. Reach 300 points in 60 seconds!</p>
+            <div class="btn-row">
+              <button class="btn" type="button" id="startBtn">START GAME</button>
+              <button class="btn" type="button" id="againBtn" hidden>PLAY AGAIN</button>
+              <button class="btn btn-ghost" type="button" id="gameNext" hidden>CONTINUE →</button>
+            </div>
+          </div>
+        </div>
+        <button class="skip" type="button" id="skipGame">Skip game →</button>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5 : SECRET LETTER ================= -->
+    <section class="page" id="page5">
+      <div class="page-inner">
+        <h1 class="title gold-text">A MESSAGE JUST FOR YOU, FAIZAN! <span class="emo">💌</span></h1>
+
+        <div class="envelope-stage" id="envStage">
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-paper"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="seal" id="seal"><span>F</span></div>
+          </div>
+        </div>
+
+        <button class="btn" type="button" id="openBtn">OPEN LETTER 💌</button>
+
+        <article class="letter card" id="letter" hidden>
+          <p class="l-line l-head">Happy 17th Birthday, Faizan! 🖤</p>
+          <p class="l-line">May Allah bless you with endless happiness, success, good health, and a beautiful future.</p>
+          <p class="l-line">You may be growing older, but for me, you'll always be that little brother who deserves all the happiness in the world.</p>
+          <p class="l-line">Keep smiling, keep achieving your dreams, and never stop being the amazing person you are.</p>
+          <p class="l-line">And yes, don't forget your sister's pizza treat! 😂🍕</p>
+          <p class="l-line">Love you, little brother! May every year bring you closer to your dreams.</p>
+          <p class="l-line l-sign">HAPPY BIRTHDAY, FAIZAN! 🎂</p>
+        </article>
+
+        <button class="btn" type="button" id="letterNext" data-goto="6" hidden>NEXT →</button>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6 : GRAND SURPRISE ================= -->
+    <section class="page" id="page6">
+      <div class="bunting" id="bunting" aria-hidden="true"></div>
+      <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+      <div class="page-inner final">
+        <div class="crown-wrap">
+          <svg class="crown" viewBox="0 0 200 150" aria-label="Golden crown" role="img">
+            <defs>
+              <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8a6411"/>
+                <stop offset=".3" stop-color="#f5d77a"/>
+                <stop offset=".5" stop-color="#fff1b8"/>
+                <stop offset=".75" stop-color="#e0a82e"/>
+                <stop offset="1" stop-color="#8a6411"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 118 L8 34 L58 76 L100 16 L142 76 L192 34 L182 118 Z" fill="url(#crownGold)" stroke="#fff1b8" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="18" y="116" width="164" height="24" rx="7" fill="url(#crownGold)" stroke="#fff1b8" stroke-width="2"/>
+            <circle cx="8" cy="32" r="9" fill="#fff"/>
+            <circle cx="100" cy="14" r="10" fill="#fff"/>
+            <circle cx="192" cy="32" r="9" fill="#fff"/>
+            <circle cx="50" cy="128" r="6" fill="#d81b60"/>
+            <circle cx="100" cy="128" r="7" fill="#1e88e5"/>
+            <circle cx="150" cy="128" r="6" fill="#d81b60"/>
+          </svg>
+          <div class="name gold-text">Faizan</div>
+        </div>
+
+        <h1 class="mega" id="mega">
+          <span class="mega-1 gold-text">LEVEL 17</span>
+          <span class="mega-2 gold-text">UNLOCKED!</span>
+        </h1>
+
+        <div class="cake-wrap">
+          <div class="cake" id="cake2" role="img" aria-label="Golden birthday cake"></div>
+        </div>
+
+        <p class="era gold-text">THIS IS YOUR ERA, FAIZAN! <span class="emo">🖤</span></p>
+
+        <div class="btn-row">
+          <button class="btn" type="button" id="againCelebrate">CELEBRATE AGAIN!</button>
+          <button class="btn btn-ghost" type="button" id="restartAll">↺ WATCH FROM START</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="birthday.js" defer></script>
+</body>
+</html>
